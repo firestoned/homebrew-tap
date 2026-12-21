@@ -1,0 +1,88 @@
+# Keep the formulas at the latest release of their projects.
+#
+# The tap takes what it needs from the releases, so no project needs a token that can
+# write here. A formula is updated within an hour of a release, or right away with:
+#
+#   gh workflow run update.yaml -R firestoned/homebrew-tap
+#
+# Pull requests are checked the same way, without committing.
+name: Update
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      formula:
+        description: "The formula to update, such as firestone. Every one when empty."
+        required: false
+        default: ""
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update the formulas
+    # Only main is committed to, so only what is on main is run
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Homebrew
+        run: echo /home/linuxbrew/.linuxbrew/bin >> "${GITHUB_PATH}"
+
+      - name: Point the formulas at the latest releases
+        id: bump
+        env:
+          FORMULA: ${{ inputs.formula }}
+        run: |
+          # shellcheck disable=SC2086 # empty means every formula
+          changed="$(scripts/update.sh bump ${FORMULA})"
+          echo "changed=${changed//$'\n'/ }" >> "${GITHUB_OUTPUT}"
+
+      - name: Check them
+        if: steps.bump.outputs.changed != ''
+        env:
+          CHANGED: ${{ steps.bump.outputs.changed }}
+        run: |
+          # shellcheck disable=SC2086 # one file a word
+          scripts/update.sh check ${CHANGED}
+
+      - name: Commit them
+        if: steps.bump.outputs.changed != ''
+        env:
+          CHANGED: ${{ steps.bump.outputs.changed }}
+        run: |
+          # shellcheck disable=SC2086 # one file a word
+          scripts/update.sh commit ${CHANGED}
+
+  check:
+    name: Check the formulas
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Homebrew
+        run: echo /home/linuxbrew/.linuxbrew/bin >> "${GITHUB_PATH}"
+
+      - name: Check them
+        run: shellcheck scripts/update.sh && scripts/update.sh check
