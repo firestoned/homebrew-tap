@@ -8,8 +8,8 @@ class Mediatore < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/firestoned/mediatore/releases/download/v0.6.3/mediatore-0.6.3-darwin-arm64"
-      sha256 "7da0d0e21cb35ac99d0ecad60251809aee8548e4aab9a7a1f4ab5fdde39fe604"
+      url "https://github.com/firestoned/mediatore/releases/download/v0.6.4/mediatore-0.6.4-darwin-arm64"
+      sha256 "3256e0ddd923c3421c43ffef46da3d598f205a2ccc2381123f4316a38b32c1c2"
     end
   end
 
@@ -17,8 +17,8 @@ class Mediatore < Formula
     depends_on arch: :x86_64
 
     on_intel do
-      url "https://github.com/firestoned/mediatore/releases/download/v0.6.3/mediatore-0.6.3-linux-amd64"
-      sha256 "f52c24237c8ef8ce19f89a387e8d55d75c31c57cd7893981254d3e400a6f5585"
+      url "https://github.com/firestoned/mediatore/releases/download/v0.6.4/mediatore-0.6.4-linux-amd64"
+      sha256 "db30080e6692d20e87bf0c442cfc6706512124171dd1328b7eaf6947d3e2acaf"
     end
   end
 
