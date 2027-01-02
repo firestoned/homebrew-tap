@@ -5,23 +5,23 @@ class Bindy < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/firestoned/bindy/releases/download/v0.9.0/bindy-macos-arm64.tar.gz"
-      sha256 "8ae4cf8b28124c061c89e04952d22547f8b448f469c7358a7728571112cb9176"
+      url "https://github.com/firestoned/bindy/releases/download/v0.9.1/bindy-macos-arm64.tar.gz"
+      sha256 "a65754c5661ef55d035d47bdb2601e24b054497eebe2b41f3c03526316e15f6b"
     end
     on_intel do
-      url "https://github.com/firestoned/bindy/releases/download/v0.9.0/bindy-macos-amd64.tar.gz"
-      sha256 "fc6216a8a07cbd6a67d2944afe8b47dc5f9482e6d3ffa760ac34ef18294a4bbb"
+      url "https://github.com/firestoned/bindy/releases/download/v0.9.1/bindy-macos-amd64.tar.gz"
+      sha256 "b603a4cf0dabaa4d750a1b4836a70ec756048493b28d9db2ea67b8aa4f51f3d5"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/firestoned/bindy/releases/download/v0.9.0/bindy-linux-arm64.tar.gz"
-      sha256 "eeb6d943cf9932b7b6d329e44b96cdcebb5b4f55af7c0b51f92c6c816acefb83"
+      url "https://github.com/firestoned/bindy/releases/download/v0.9.1/bindy-linux-arm64.tar.gz"
+      sha256 "0cbc9213d102e5181ee20fa4d034c461b40defed52086f654b0bcd9088791842"
     end
     on_intel do
-      url "https://github.com/firestoned/bindy/releases/download/v0.9.0/bindy-linux-amd64.tar.gz"
-      sha256 "2d2785e5e63ba3680a2e1e2e136d10354724af70c8e9baca530ef775d3b84a5e"
+      url "https://github.com/firestoned/bindy/releases/download/v0.9.1/bindy-linux-amd64.tar.gz"
+      sha256 "d75d90a5ac348ca29c04f393c6619eb00e348ed0f0b214aa42ee78030e2630a3"
     end
   end
 
